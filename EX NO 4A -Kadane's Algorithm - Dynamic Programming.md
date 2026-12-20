@@ -1,43 +1,106 @@
 
-# EX 4A Kadane's Algorithm - Dynamic Programming. 
+# EX 4A – Maximum Circular Subarray Sum using Kadane's Algorithm
+
 ## DATE:
+20/12/2026
+
 ## AIM:
-To Write a Java program to solve the below problem using Kadane's Algorithm.
-A solar company installs solar panels around a circular grid of n buildings. Each building either generates or consumes net energy, represented by integers (+ve for generated, -ve for consumed).
+To write a Java program to find the maximum sum of a contiguous subarray in a circular array using Kadane's Algorithm. The subarray may wrap around from the end of the array to the beginning.
 
-The company wants to find a contiguous sequence of buildings (possibly wrapping around from the end to the beginning) that maximizes the total net energy.
-
-Write a program to compute the maximum net energy that can be collected from any contiguous block of buildings on the circular grid.
-
-Input Format:
-First line: Integer n (number of buildings)
-
-Second line: n space-separated integers: net energy for each building
-
-Output Format:
-A single integer: Maximum net energy collectable from a contiguous block (wrapping allowed)
-
-Constraints:
-1 <= n <= 10^6
 ## Algorithm
-1. 
-2. 
-3. 
-4.  
-5.   
+1. Read the number of elements and the array elements from the user.
+2. Initialize the total sum, maximum sum, minimum sum, maximum ending sum and minimum ending sum.
+3. Traverse the array using Kadane's Algorithm to calculate the maximum subarray sum and minimum subarray sum.
+4. If all elements are negative, return the maximum subarray sum to avoid selecting an empty subarray.
+5. Otherwise, calculate the circular maximum sum by subtracting the minimum subarray sum from the total sum. Print the maximum of the circular and non-circular sums.
 
 ## Program:
-```
+```java
 /*
-Program to implement Reverse a String
-Developed by: 
-Register Number:  
+Program to find Maximum Circular Subarray Sum using Kadane's Algorithm
+Developed by: Suryakumar M
+Register Number: 212224040340
 */
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the number of buildings: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter the net energy values:");
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        long totalSum = 0;
+
+        long maxEnding = arr[0];
+        long maxSum = arr[0];
+
+        long minEnding = arr[0];
+        long minSum = arr[0];
+
+        totalSum = arr[0];
+
+        // Apply Kadane's Algorithm
+        for (int i = 1; i < n; i++) {
+
+            totalSum += arr[i];
+
+            maxEnding = Math.max(arr[i], maxEnding + arr[i]);
+            maxSum = Math.max(maxSum, maxEnding);
+
+            minEnding = Math.min(arr[i], minEnding + arr[i]);
+            minSum = Math.min(minSum, minEnding);
+        }
+
+        long result;
+
+        // Handle the case where all elements are negative
+        if (maxSum < 0) {
+            result = maxSum;
+        } else {
+            long circularSum = totalSum - minSum;
+            result = Math.max(maxSum, circularSum);
+        }
+
+        System.out.println("Maximum circular subarray sum: " + result);
+
+        sc.close();
+    }
+}
 ```
 
 ## Output:
+```text
+Input:
+Enter the number of buildings: 5
+Enter the net energy values:
+1 -2 3 -2 5
 
+Output:
+Maximum circular subarray sum: 7
+```
 
+Another Example:
+```text
+Input:
+Enter the number of buildings: 4
+Enter the net energy values:
+-3 -2 -5 -1
+
+Output:
+Maximum circular subarray sum: -1
+```
 
 ## Result:
-The program successfully Implemented and the output is verified. 
+The Java program was successfully executed using Kadane's Algorithm to find the maximum circular subarray sum, and the expected output was verified.
