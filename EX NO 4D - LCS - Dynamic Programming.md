@@ -1,41 +1,71 @@
 
-# EX 4D Longest Common SubSequence - Dynamic Programming.
+# EX 4D – Longest Common Subsequence using Dynamic Programming
+
 ## DATE:
+20/12/2026
+
 ## AIM:
-To write a Java program to for given constraints.
-Given two strings text1 and text2, return the length of their longest common subsequence. If there is no common subsequence, return 0.
-A subsequence of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.
-
-For example, "ace" is a subsequence of "abcde".
-A common subsequence of two strings is a subsequence that is common to both strings.
-
-Input: text1 = "abcde", text2 = "ace" 
-Output: 3  
-Explanation: The longest common subsequence is "ace" and its length is 3.
-Constraints:
-
-1 <= text1.length, text2.length <= 1000
-text1 and text2 consist of only lowercase English characters.
+To write a Java program to find the length of the longest common subsequence of two given strings using Dynamic Programming.
 
 ## Algorithm
-1. 
-2. 
-3. 
-4.  
-5.   
+1. Read two strings, `text1` and `text2`, from the user.
+2. Find the lengths of both strings and create a 2D DP array of size `(m + 1) × (n + 1)`.
+3. Initialize the first row and first column with zeros.
+4. If the characters match, set `dp[i][j] = 1 + dp[i-1][j-1]`. Otherwise, set `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`.
+5. Return `dp[m][n]` as the length of the longest common subsequence and display the result.
 
 ## Program:
-```
+```java
 /*
-Program to implement Reverse a String
-Developed by: 
-Register Number:  
+Program to find the Longest Common Subsequence using Dynamic Programming
+Developed by: Suryakumar M
+Register Number: 212224040340
 */
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String text1 = sc.nextLine();
+        String text2 = sc.nextLine();
+
+        int m = text1.length();
+        int n = text2.length();
+
+        int[][] dp = new int[m + 1][n + 1];
+
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+
+                if (text1.charAt(i - 1) == text2.charAt(j - 1)) {
+                    dp[i][j] = 1 + dp[i - 1][j - 1];
+                } else {
+                    dp[i][j] = Math.max(
+                        dp[i - 1][j],
+                        dp[i][j - 1]
+                    );
+                }
+            }
+        }
+
+        System.out.println("Length of Longest Common Subsequence: " + dp[m][n]);
+
+        sc.close();
+    }
+}
 ```
 
 ## Output:
+```text
+Input:
+abcde
+ace
 
-
+Output:
+Length of Longest Common Subsequence: 3
+```
 
 ## Result:
-The program successfully implemented and the expected output is verified.
+The Java program was successfully executed to find the length of the Longest Common Subsequence using Dynamic Programming, and the expected output was verified.
